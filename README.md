@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BlowWish AI 🎂
 
-## Getting Started
+> **A portfolio-grade interactive birthday experience** — blow out candles with your microphone, trigger confetti, hear music, leave guestbook messages, and score points!
 
-First, run the development server:
+## ✨ Features
 
+| Feature | Tech |
+|---|---|
+| 🎙️ **Real blow detection** | Web Audio API + Meyda (RMS analysis) |
+| 🤖 **AI birthday messages** | OpenAI GPT-4o-mini (graceful offline fallback) |
+| 🎨 **4 animated themes** | CSS custom properties + Framer Motion |
+| 🎵 **Custom music** | Preset tracks or user-uploaded audio → Supabase Storage |
+| 🎊 **Confetti burst** | canvas-confetti |
+| 💌 **Guestbook** | Supabase Realtime table |
+| ⭐ **Scoring system** | Blow duration → score, stored in `scores` table |
+| 🔗 **Shareable magic links** | UUID-based routes, Supabase DB fallback to query params |
+
+## 🚀 Getting Started
+
+### 1 · Clone & install
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/your-username/Happy_birthday
+cd Happy_birthday
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2 · Set up environment variables
+```bash
+cp .env.local.example .env.local
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Edit `.env.local` with your keys (see file for comments).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3 · Set up Supabase
+Run the SQL in [`lib/schema.js`](lib/schema.js) in your Supabase SQL Editor.
 
-## Learn More
+### 4 · Run dev server
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🗂️ Project Structure
 
-## Deploy on Vercel
+```
+app/
+  page.js              ← Landing page
+  create/page.js       ← 3-step wish creator (Info → Theme → Music)
+  wish/[id]/page.js    ← Interactive birthday experience
+  api/
+    generate-message/route.js ← OpenAI API route
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+components/
+  cake/
+    BirthdayCake.js    ← SVG cake with animated candles
+    Candle.js          ← Individual candle + flame + smoke
+  audio/
+    BlowDetector.js    ← Mic toggle + intensity visualizer
+  guestbook/
+    Guestbook.js       ← Modal with realtime messages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+hooks/
+  useBlowDetection.js  ← Custom hook: Meyda + RMS blow detection
+
+lib/
+  supabase.js          ← Supabase client
+  schema.js            ← SQL schema reference
+```
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS v4 + custom CSS (glassmorphism, animations)
+- **Animation**: Framer Motion
+- **Audio**: Meyda (RMS feature extraction via Web Audio API)
+- **Database & Storage**: Supabase (PostgreSQL + Storage)
+- **AI**: OpenAI GPT-4o-mini
+- **Confetti**: canvas-confetti
+
+## 📦 Deploy
+
+Recommended: **Vercel** (zero-config Next.js deploy)
+
+Add your environment variables in the Vercel project dashboard.
+
+---
+
+> Built as a portfolio project to showcase full-stack Next.js, real-time audio processing, AI integration, and polished UI/UX.
