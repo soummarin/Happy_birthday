@@ -4,7 +4,7 @@
 
 ## Demo
 
-![Creating a birthday page and opening the gift](docs/demo/demo.gif)
+![Home page, creation form, opening the gift and blowing out the candles](docs/demo/demo.gif)
 
 Recorded locally with sample names.
 
