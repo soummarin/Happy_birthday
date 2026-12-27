@@ -126,7 +126,7 @@ export default function CreateWishPage() {
   };
 
   /* ─── Step 0: Basic Info ─── */
-  const StepInfo = () => (
+  const renderInfoStep = () => (
     <div className="space-y-5">
       <div>
         <label className="block text-white/80 font-semibold mb-2 flex items-center gap-2">
@@ -210,7 +210,7 @@ export default function CreateWishPage() {
   );
 
   /* ─── Step 1: Theme ─── */
-  const StepTheme = () => (
+  const renderThemeStep = () => (
     <div className="space-y-5">
       <p className="text-white/60 text-sm">Choose the vibe for {formData.receiverName}'s page:</p>
       <div className="grid grid-cols-2 gap-3">
@@ -245,7 +245,7 @@ export default function CreateWishPage() {
   );
 
   /* ─── Step 2: Music ─── */
-  const StepMusic = () => (
+  const renderMusicStep = () => (
     <div className="space-y-5">
       <div className="space-y-3 bg-white/5 p-4 rounded-xl border border-white/10">
         <label className="block text-white/80 font-semibold flex items-center gap-2">
@@ -303,7 +303,7 @@ export default function CreateWishPage() {
   );
 
   /* ─── Step 3: Done ─── */
-  const StepDone = () => (
+  const renderDoneStep = () => (
     <div className="text-center space-y-6 animate-fade-in">
       <div className="w-20 h-20 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto">
         <Check size={40} />
@@ -349,7 +349,9 @@ export default function CreateWishPage() {
     </div>
   );
 
-  const stepContent = [<StepInfo key="info" />, <StepTheme key="theme" />, <StepMusic key="music" />, <StepDone key="done" />];
+  // Called as functions, not rendered as components: a component defined here would
+  // remount on every keystroke and the field would lose focus.
+  const renderStep = [renderInfoStep, renderThemeStep, renderMusicStep, renderDoneStep][step];
   const stepLabels = ["Info", "Theme", "Music", "Done"];
 
   return (
@@ -378,7 +380,7 @@ export default function CreateWishPage() {
           </div>
         )}
 
-        {stepContent[step]}
+        <div key={step}>{renderStep()}</div>
       </main>
     </div>
   );
