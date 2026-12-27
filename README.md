@@ -2,6 +2,12 @@
 
 > **A portfolio-grade interactive birthday experience** — blow out candles with your microphone, trigger confetti, hear music, leave guestbook messages, and score points!
 
+## Demo
+
+![Creating a birthday page and opening the gift](docs/demo/demo.gif)
+
+Recorded locally with sample names.
+
 ## ✨ Features
 
 | Feature | Tech |
@@ -19,7 +25,7 @@
 
 ### 1 · Clone & install
 ```bash
-git clone https://github.com/your-username/Happy_birthday
+git clone https://github.com/soummarin/Happy_birthday
 cd Happy_birthday
 npm install
 ```
